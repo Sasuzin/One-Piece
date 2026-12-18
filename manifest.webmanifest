@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "One Piece · Tripulações",
+  "short_name": "Tripulações",
+  "description": "Explore personagens de One Piece e monte sua própria tripulação.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10192a",
+  "theme_color": "#10192a",
+  "icons": [
+    {"src": "Imagens/app-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "Imagens/app-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

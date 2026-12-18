@@ -1,165 +1,182 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>One Piece Web</title>
-    <link rel="shortcut icon" href="Imagens/icon.png" type="image/x-icon">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit&family=Roboto&display=swap" rel="stylesheet"> 
-    <link rel="stylesheet" href="CSS/index.css">
-    <link rel="stylesheet" href="CSS/style.css">
-    <link rel="stylesheet" href="CSS/responsivo.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10192a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tripulações">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="Imagens/app-180.png">
+  <script defer src="JS/app.js"></script>
+  <title>One Piece | Tripulações</title>
+  <link rel="icon" href="Imagens/icon.png">
+  <link rel="stylesheet" href="CSS/style.css">
+  <script defer src="JS/crews.js"></script>
+  <script defer src="JS/fruits.js"></script>
+  <script defer src="JS/index.js"></script>
+  <script defer src="JS/builder.js"></script>
 </head>
-<body> 
-    <header class="cabecalho">
-        <img src="Imagens/icon.png" alt="chapeuicon" class="chapeuicon">
-        <h1 class="titulo">One Piece Slider</h1>
-    </header>
+<body>
+  <header>
+    <span class="brand"><img src="Imagens/app-192.png" alt=""> ONE PIECE</span>
+    <button id="menu-toggle" aria-controls="menu" aria-expanded="false">☰ Menu</button>
+    <div id="menu">
+    <button id="open-characters" aria-haspopup="dialog"><span aria-hidden="true">🔎</span> Personagens</button>
+    <button id="open-favorites" aria-haspopup="dialog"><span aria-hidden="true">★</span> Favoritos (<span id="favorite-count">0</span>)</button>
+    <button id="open-ranking" aria-haspopup="dialog"><span aria-hidden="true">🏆</span> Ranking</button>
+    <button id="open-fruits" aria-haspopup="dialog">🍇 Akuma no Mi</button>
+    <button id="open-haki" aria-haspopup="dialog"><span aria-hidden="true">⚡</span> Haki</button>
+    <button id="open-crews" aria-haspopup="dialog">🏴‍☠️ Tripulações</button>
+    <button id="open-builder" aria-haspopup="dialog">⚓ Monte sua tripulação</button>
+      <button id="install" hidden>↓ Instalar app</button>
+    </div>
+  </header>
+  <dialog id="builder" aria-labelledby="builder-title">
+    <div class="ranking-heading">
+      <h2 id="builder-title">Monte sua tripulação</h2>
+      <button id="close-builder" aria-label="Fechar editor">×</button>
+    </div>
+    <div class="builder-content">
+      <div class="identity">
+        <img id="flag-preview" alt="Prévia da bandeira">
+        <div>
+          <label for="crew-name">Nome da tripulação</label>
+          <input id="crew-name" maxlength="42" placeholder="Ex. Piratas da Lua" autofocus>
+          <div class="flag-actions">
+            <button id="generate-flag">Gerar outra</button>
+            <button id="upload-flag">Usar imagem</button>
+            <input hidden type="file" accept="image/png,image/jpeg,image/webp" id="flag-file">
+          </div>
+          <small id="flag-note" role="status"></small>
+        </div>
+      </div>
+      <div class="roster-heading">
+        <h3 id="roster-count" aria-live="polite"></h3>
+        <button id="show-crew">Ver cards →</button>
+      </div>
+      <div id="roster"></div>
+      <div class="filters">
+        <input type="search" id="recruit-search" placeholder="Buscar nome ou apelido" aria-label="Buscar nome ou apelido">
+        <select id="recruit-group" aria-label="Filtrar por grupo"><option value="">Todos os grupos</option></select>
+      </div>
+      <div id="recruits"></div>
+    </div>
+    <small id="crew-save" role="status">Suas escolhas ficam salvas neste navegador.</small>
+  </dialog>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <div class="ranking-heading">
+      <h2 id="catalog-title"></h2>
+      <button id="close-catalog" aria-label="Fechar catálogo">×</button>
+    </div>
+    <div class="filters">
+      <input type="search" id="search" aria-label="Pesquisar no catálogo">
+      <select id="fruit-filter" aria-label="Tipo de Akuma no Mi">
+        <option value="">Todos os tipos</option>
+      </select>
+      <select id="haki-filter" aria-label="Tipo de Haki" hidden>
+        <option value="">Todos os tipos</option>
+        <option value="Observação">Haki da Observação</option>
+        <option value="Armamento">Haki do Armamento</option>
+        <option value="Rei">Haki do Rei</option>
+      </select>
+    </div>
+    <div id="character-filters" class="filters" hidden>
+      <label>Tripulação ou organização
+        <select id="character-crew"><option value="">Todos os grupos</option></select>
+      </label>
+      <label>Haki
+        <select id="character-haki">
+          <option value="">Todos</option>
+          <option>Observação</option>
+          <option>Armamento</option>
+          <option>Rei</option>
+          <option value="none">Não confirmado</option>
+        </select>
+      </label>
+      <label>Akuma no Mi
+        <select id="character-fruit">
+          <option value="">Todas</option>
+          <option value="known">Com fruta</option>
+          <option value="none">Nenhuma confirmada</option>
+          <optgroup label="Por tipo" id="character-fruit-types"></optgroup>
+          <optgroup label="Por nome" id="character-fruit-names"></optgroup>
+        </select>
+      </label>
+      <label>Recompensa
+        <select id="character-bounty">
+          <option value="">Todas</option>
+          <option value="exact">Valor conhecido</option>
+          <option value="minimum">Apenas mínimo</option>
+          <option value="unknown">Desconhecida</option>
+        </select>
+      </label>
+      <label>Mínimo (฿)
+        <input id="character-min" inputmode="numeric" placeholder="0" maxlength="18">
+      </label>
+      <label>Máximo (฿)
+        <input id="character-max" inputmode="numeric" placeholder="Sem limite" maxlength="18">
+      </label>
+      <label class="character-order">Ordenar por
+        <select id="character-order">
+          <option value="">Nome (A → Z)</option>
+          <option value="name-desc">Nome (Z → A)</option>
+          <option value="reward-desc">Maior recompensa</option>
+          <option value="reward-asc">Menor recompensa</option>
+        </select>
+      </label>
+      <button id="reset-characters">Limpar filtros</button>
+    </div>
+    <div id="result-count" role="status"></div>
+    <ul id="catalog-list"></ul>
+  </dialog>
+  <dialog id="ranking" aria-labelledby="ranking-title">
+    <div class="ranking-heading">
+      <h2 id="ranking-title">Maiores recompensas</h2>
+      <button id="close-ranking" aria-label="Fechar ranking">×</button>
+    </div>
+    <div class="ranking-note">Valores conhecidos em berries, incluindo ofertas da Cross Guild. Estimativas mínimas ficam fora do ranking. Selecione um nome para abrir a ficha.</div>
+    <ol id="ranking-list"></ol>
+  </dialog>
+  <div class="stage">
+    <aside class="carousel" aria-label="Carrossel de tripulações">
+      <button id="crew-up" aria-label="Tripulação anterior"><span aria-hidden="true">❮</span></button>
+      <nav aria-label="Escolher tripulação"></nav>
+      <button id="crew-down" aria-label="Próxima tripulação"><span aria-hidden="true">❯</span></button>
+      <output id="crew-page" aria-live="polite"></output>
+    </aside>
+  <main>
+    <h1></h1>
+    <section aria-label="Galeria de personagens">
+      <button id="previous" aria-label="Anterior">‹</button>
+      <article aria-live="polite" aria-atomic="true">
+        <strong>WANTED</strong>
+        <div class="frame">
+          <button id="favorite" type="button" aria-pressed="false" aria-label="Favoritar">☆</button>
+        </div>
+        <div id="favorite-warning" role="status" hidden></div>
+        <h2></h2>
+        <div id="reward"></div>
+        <div id="reward-source" hidden></div>
+        <div class="haki">
+          <b>Haki</b>
+          <div id="types"></div>
+        </div>
+        <div class="fruits">
+          <h3>Akuma no Mi</h3>
+          <div id="fruit-list"></div>
+        </div>
+        <p></p>
+      </article>
+      <button id="next" aria-label="Próximo">›</button>
+    </section>
+    <div class="picker">
+      <select aria-label="Escolher personagem"></select>
+      <span id="position"></span>
+    </div>
+  </main>
+  </div>
 
-    <main class="op-slider">
-        <button class="btn-seta btn-voltar" id="btn-voltar">
-            <img src="Imagens/seta.png" alt="seta voltar">
-        </button>
-
-        <ul class="lista-personagens">
-            <li class="cartao selecionado fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Luffy</h2>
-                    <p class="recompensa">฿3.000.000.000</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/luffy.png" alt="Luffy" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">Luffy, também conhecido como Luffy Chapéu de Palha ou Chapéu de Palha,é um pirata e o protagonista do anime e mangá One Piece. Ele é o fundador e o capitão do cada vez mais infame e poderoso Piratas do Chapéu de Palha, bem como um de seus principais lutadores.</p>
-                </div>
-            </li>
-
-            <li class="cartao fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Zoro</h2>
-                    <p class="recompensa">฿320.000.000</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/zoro.png" alt="Zoro" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">Zoro é um jovem musculoso de estatura média com pele levemente bronzeada. Ele sempre carrega suas três espadas junto com ele, enrolado com um haramaki verde sobre o quadril direito, permitindo que ele as saque facilmente com a mão esquerda.</p>
-                </div>
-            </li>
-
-            <li class="cartao fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Sanji</h2>
-                    <p class="recompensa">฿330.000.000</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/sanji.png" alt="Sanji" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">Sanji é um jovem magro, porém musculoso, de pernas compridas, com cabelo loiro e mantém seu cabelo escovado sobre apenas um lado do seu rosto. Entre os traços físicos de Sanji estão as sobrancelhas diferenciadas e estranhas. Ambas formam uma espiral, mas em diferentes fins.</p>
-                </div>
-            </li>
-
-            <li class="cartao fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Usopp</h2>
-                    <p class="recompensa">฿200.000.000</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/usopp.png" alt="Usopp" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">Usopp é o filho de Yasopp e Banchina. Ele nasceu e foi criado na Vila Syrup, e era o "capitão" dos Piratas Usopp e o amigo mais próximo de Kaya. Após colaborar com os Chapéus de Palha para derrotar Kuro e os Piratas do Gato preto, ele foi convidado a se juntar à tripulação.</p>
-                </div>
-            </li>
-
-            <li class="cartao fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Nami</h2>
-                    <p class="recompensa">฿66.000.000</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/nami.png" alt="Nami" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">A "Gata Ladra" Nami é a navegadora dos Piratas do Chapéu de Palha. Ela foi o terceiro membro da tripulação e a segunda a entrar, fazendo-o durante o Arco Orange Town. Ela é a irmã adotiva de Nojiko, desde que as duas ficaram órfãs e foram levadas por Bell-mère.</p>
-                </div>
-            </li>
-
-            <li class="cartao fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Robin</h2>
-                    <p class="recompensa">฿130.000.000</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/robin.png" alt="Robin" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">Nico Robin, também conhecida como "Criança Demônio" e "Luz da Revolução", é a arqueóloga dos Piratas do Chapéu de Palha. Ela é a única sobrevivente da ilha destruída de Ohara, localizada no West Blue. Como resultado, ela é atualmente a única pessoa no mundo com a capacidade de ler e decifrar Poneglyphs, uma habilidade que é considerada proibida e que ameaça o Governo Mundial. </p>
-                </div>
-            </li>
-
-            <li class="cartao fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Chopper</h2>
-                    <p class="recompensa">฿100</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/chopper.png" alt="Chopper" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">Tony Tony Chopper é uma rena. Ele é o médico da tripulação dos Piratas do Chapéu de Palha. Chopper é uma rena que, após comer a Hito Hito no Mi, adquiriu a habilidade de se transformar e raciocinar como os humanos.Ele é o sexto membro e um dos poucos membros da tripulação que nasceu na Grand Line, numa ilha chamada Drum. Por ter sido confundido como mascote, a recompensa atual de sua captura é de apenas 100.  </p>
-                </div>
-            </li>
-
-            <li class="cartao fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Brook</h2>
-                    <p class="recompensa">฿83.000.000</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/brook.png" alt="Brook" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">Brook é o Músico dos Piratas do Chapéu de Palha. Ele é um esqueleto que os Chapéus de Palha encontraram a bordo de um navio fantasma depois de entrarem no Triângulo Florian. Ele é um usuário de Akuma no Mi que comeu a Yomi Yomi no Mi, o que o torna um pseudo-imortal por causa de seus poderes. Ele é o nono membro do Bando do Chapéu de Palha, e o oitavo a se juntar à tripulação de Luffy. Ele é também um dos dois Espadachins a bordo de seu atual navio, o outro sendo Zoro. Ele preenche o cargo do tão esperado músico que Luffy queria para sua tripulação desde que sua jornada começou</p>
-                </div>
-            </li>
-
-            <li class="cartao fundo">
-                <div class="infomacao">
-                    <h2 class="nome">Franky</h2>
-                    <p class="recompensa">฿94.000.000</p>
-                </div>
-                <div class="container-imagem">
-                    <img src="Imagens/franky.png" alt="Franky" class="imagem-op">
-                </div>
-                <div class="descricao">
-                    <h3 class="titulo">Descrição</h3>
-                    <p class="texto">Franky é o carpinteiro dos Piratas do Chapéu de Palha. Ele é um cyborg de 36 anos de Water 7 e foi introduzido na história como o líder da Família Franky, um grupo de desmantelamento de navios. Ele foi originalmente chamado de "Cutty Flam" até trocar seu nome original por seu apelido a pedidos de Iceburg para esconder sua identidade. Franky e seus seguidores foram inicialmente introduzidos como antagonistas do Arco Water 7 contra os Chapéus de Palha até as circunstâncias forçá-los a se tornarem aliados. A pedido da Família Franky, Franky foi permitido se juntar aos Chapéu de Palha para realizar seu sonho de criar e dirigir um navio capaz de dar a volta ao mundo, o Thousand Sunny. Ele é o oitavo membro da tripulação dos Chapéus de Palha e o sétimo a se juntar ao bando de Luffy.</p>
-                </div>
-            </li>
-        </ul>
-        
-        <button class="btn-seta" id="btn-avancar">
-            <img src="Imagens/seta.png" alt="seta avançar" >
-        </button>
-    </main>
-
-    <script src="JS/index.js">
-
-    </script>
+  <footer>Desenvolvido por: <a href="https://www.linkedin.com/in/luis-galv%C3%A3o/" target="_blank" rel="noopener noreferrer">Luis Galvão <span aria-hidden="true">↗</span></a></footer>
 </body>
 </html>
