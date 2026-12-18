@@ -85,25 +85,35 @@ const seen = new Map();
 let announcements = 0;
 function loadRelease(version) {
   const button = {};
+  const element = () => ({children:[],append(...items){this.children.push(...items)}});
+  const archive = element();
+  archive.append(element());
   const nodes = {
+    "#updates-title": {}, "#release-body": {}, "#release-history": archive, "#release-date": {},
     "#version": button, "#release-number": {}, "#release-notes": {append(){}},
     "#updates": {showModal(){announcements++}}
   };
   const source = fs.readFileSync("JS/updates.js","utf8").replace('"local"', JSON.stringify(version));
   vm.runInNewContext(source,{
-    document:{querySelector:key=>nodes[key], createElement:()=>({}),addEventListener(){},removeEventListener(){}},
+    document:{querySelector:key=>nodes[key], createElement:element,addEventListener(){},removeEventListener(){}},
     window:{addEventListener(event,fn){fn()}},
     localStorage:{getItem:key=>seen.get(key),setItem:(key,value)=>seen.set(key,value)}
   });
   assert.ok(button.textContent.includes(version));
-  return button;
+  return {button,archive};
 }
-loadRelease("1.0.2");
+const first = loadRelease("1.0.3");
+assert.equal(first.archive.hidden,true);
 assert.equal(announcements,1);
-const footerButton = loadRelease("1.0.2");
+const {button:footerButton,archive} = loadRelease("1.0.3");
 assert.equal(announcements,1);
 footerButton.onclick();
 assert.equal(announcements,2);
-loadRelease("1.0.3");
+assert.equal(archive.hidden,false);
+assert.equal(archive.children.length,6);
+assert.equal(archive.children[1].children[0].children[0].textContent,"Versão 1.0.2");
+assert.equal(archive.children.at(-1).children[0].children[1].textContent,"09/08/2022");
+assert.ok(archive.children.slice(1).every(entry => entry.children[1].children.length));
+loadRelease("1.0.4");
 assert.equal(announcements,3);
 console.log("Avisos de versão OK");

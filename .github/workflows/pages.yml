@@ -27,6 +27,11 @@ jobs:
           node verify-pwa.cjs
           mkdir dist
           cp -R CSS Imagens JS index.html manifest.webmanifest sw.js dist/
+          # As cinco publicações anteriores à 1.0.3 já estão documentadas no app.
+          if [ "$GITHUB_RUN_NUMBER" -gt 3 ]; then
+            curl --fail --silent --show-error --retry 3 \
+              "https://sasuzin.github.io/One-Piece/releases.json?build=$GITHUB_RUN_ID" -o previous.json
+          fi
           node release.cjs
           sed -i "s/LOCAL_BUILD/$GITHUB_SHA-$GITHUB_RUN_NUMBER/g" dist/sw.js
           grep -q "$GITHUB_SHA" dist/sw.js

@@ -383,10 +383,21 @@ button,input,select {touch-action:manipulation}
 footer {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px}
 #version {min-height:44px;padding:6px 14px;border-color:#ffdb9066;color:#ffdb90;font:600 14px system-ui}
 #updates {width:min(440px,94vw)}
-#updates form {display:grid;gap:16px;overflow:auto;padding:4px}
+#updates form {display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px;overflow:auto;padding:4px}
 .release-banner {display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(110deg,#263b54,#152235);border-radius:14px;font:700 12px Georgia;letter-spacing:3px}
 .release-banner img {border-radius:50%}
 .release-banner strong {display:block;font:700 22px system-ui;letter-spacing:0;color:#ffdb90}
-#release-notes {padding-left:22px;display:grid;gap:10px;line-height:1.5;overflow-wrap:anywhere}
-#release-notes li::marker {color:#ffdb90}
+#updates ul {padding-left:22px;display:grid;gap:10px;line-height:1.5;overflow-wrap:anywhere}
+#updates li::marker {color:#ffdb90}
 .release-ok {min-height:46px;background:#ffdb90;color:#1c1822;font:700 16px system-ui}
+
+#release-body {overflow:auto;overscroll-behavior:contain;scrollbar-color:#887351 #10192a;padding-right:4px}
+#release-notes {margin:14px 0 4px}
+#release-date,#release-history time {font:13px system-ui;color:#c2cddd;letter-spacing:normal}
+#release-history h3 {font:700 18px Georgia;color:#ffdb90;margin:22px 0 12px}
+#release-history details {border:1px solid #ffffff26;background:#162338;border-radius:12px;margin-bottom:8px}
+#release-history summary {padding:13px;cursor:pointer;color:#ffdb90;overflow-wrap:anywhere}
+#release-history summary:focus-visible {outline-offset:-3px}
+#release-history time {display:block;margin:4px 0 0 18px}
+#release-history ul {padding:0 14px 14px 32px;font-size:15px}
+#release-history details[open] {border-color:#ffdb9080}

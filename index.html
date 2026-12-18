@@ -189,7 +189,7 @@
   </div>
 
   <footer><span>Desenvolvido por: <a href="https://www.linkedin.com/in/luis-galv%C3%A3o/" target="_blank" rel="noopener noreferrer">Luis Galvão <span aria-hidden="true">↗</span></a></span>
-    <button id="version" aria-haspopup="dialog" aria-controls="updates" title="Ver novidades da versão">Novidades</button>
+    <button id="version" aria-haspopup="dialog" aria-controls="updates" title="Consultar histórico de versões">Histórico</button>
   </footer>
   <dialog id="updates" aria-labelledby="updates-title">
     <form method="dialog">
@@ -197,11 +197,14 @@
         <h2 id="updates-title">Novidades da versão</h2>
         <button aria-label="Fechar novidades">×</button>
       </div>
+      <div id="release-body">
       <div class="release-banner">
         <img src="Imagens/app-192.png" alt="" width="54" height="54">
-        <div>ONE PIECE <strong id="release-number"></strong></div>
+        <div>ONE PIECE <strong id="release-number"></strong><span id="release-date"></span></div>
       </div>
       <ul id="release-notes"></ul>
+      <div id="release-history" hidden><h3>Versões anteriores</h3></div>
+      </div>
       <button class="release-ok" autofocus>Entendi</button>
     </form>
   </dialog>

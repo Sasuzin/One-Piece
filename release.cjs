@@ -19,9 +19,19 @@ if (!notes.length) notes.push(git("log", "-1", "--format=%s"));
 
 const file = "dist/JS/updates.js";
 const source = fs.readFileSync(file, "utf8");
-const result = source.replace(/\/\* BUILD_RELEASE \*\/ \{[^;]*\}/, () =>
-  JSON.stringify({version, notes:[...new Set(notes)]}));
-assert.notEqual(result, source);
+const published = fs.existsSync("previous.json") ? JSON.parse(fs.readFileSync("previous.json","utf8")) : [];
+assert.ok(Array.isArray(published));
+const previous = published.filter(entry => entry.version !== version);
+for (const entry of previous) {
+  assert.match(entry.version, /^1\.0\.\d+$/);
+  assert.match(entry.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(Array.isArray(entry.notes) && entry.notes.every(note => typeof note === "string"));
+}
+const release = {version, date:new Date().toISOString().slice(0,10), notes:[...new Set(notes)]};
+const result = source.replace(/\/\* BUILD_RELEASE \*\/ \{[^;]*\}/, () => JSON.stringify(release))
+  .replace("/* PUBLISHED_HISTORY */ []", () => JSON.stringify(previous));
+assert.ok(result.includes(JSON.stringify(release)) && result.includes(JSON.stringify(previous)));
 new Function(result);
 fs.writeFileSync(file, result);
+fs.writeFileSync("dist/releases.json", JSON.stringify([release,...previous]));
 console.log("Versão", version, "preparada");

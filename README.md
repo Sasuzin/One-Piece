@@ -98,9 +98,9 @@ Com internet, o aplicativo verifica se há uma versão nova ao abrir, ao voltar 
 
 ### Versão e novidades
 
-O botão **Versão · Novidades** no rodapé abre as notas da versão instalada, inclusive offline. O aviso aparece automaticamente na primeira abertura de cada versão por navegador. Limpar os dados do site também apaga esse registro.
+O botão **Versão · Histórico** no rodapé abre as notas atuais e o histórico completo, inclusive offline. Expanda uma publicação para ler as mudanças. As edições anteriores à numeração aparecem com título e data. O aviso aparece automaticamente na primeira abertura de cada versão por navegador. Limpar os dados do site também apaga esse registro.
 
-Durante a publicação, `release.cjs` monta a versão `1.0.N` com o número da execução do GitHub Actions. Para descrever as mudanças aos usuários, inclua uma linha `Novidade: texto` por item no corpo do commit. Sem essas linhas, o título do commit é usado. Para testar os avisos, execute `node verify-pwa.cjs`.
+O histórico até a versão 1.0.2 está em `JS/updates.js`. A partir da 1.0.3, a publicação recupera o arquivo `releases.json` do Pages e incorpora as notas ao aplicativo. Durante a publicação, `release.cjs` monta a versão `1.0.N` com o número da execução do GitHub Actions. Para descrever as mudanças aos usuários, inclua uma linha `Novidade: texto` por item no corpo do commit. Sem essas linhas, o título do commit é usado. Para testar os avisos, execute `node verify-pwa.cjs`.
 
 ## Execução local
 
