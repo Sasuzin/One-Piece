@@ -1,5 +1,5 @@
 const prefix = "one-piece-" + self.registration.scope + "-";
-const shell = prefix + "shell-v1";
+const shell = prefix + "shell-v2";
 const pictures = prefix + "images-v1";
 const files = [
   "index.html", "manifest.webmanifest", "CSS/style.css", "JS/app.js", "JS/crews.js",

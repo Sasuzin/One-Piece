@@ -179,7 +179,7 @@ find("#previous").onclick = () => showMember(index - 1, -1);
 find("#next").onclick = () => showMember(index + 1);
 picker.onchange = () => showMember(picker.selectedIndex);
 document.addEventListener("keydown", event => {
-  if (ranking.open || catalog.open || find("#builder").open || event.target === picker || event.altKey || event.ctrlKey || event.metaKey) return;
+  if (find("#install-help").open || ranking.open || catalog.open || find("#builder").open || event.target === picker || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === "ArrowUp" || event.key === "ArrowDown") {
     event.preventDefault();
     moveCrew(event.key === "ArrowUp" ? -1 : 1);

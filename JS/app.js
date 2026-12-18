@@ -40,12 +40,37 @@ swipe(document.querySelector("article"), false, step => {
 if (window.isSecureContext && "serviceWorker" in navigator && location.protocol !== "file:") {
   navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Modo offline indisponível", error));
 }
+const installHelp = document.querySelector("#install-help");
+const standalone = window.matchMedia("(display-mode: standalone)");
+const mobile = window.matchMedia("(max-width: 760px), (pointer: coarse)");
+let installPrompt;
+let installed = Boolean(navigator.standalone);
+
+function updateInstallButton() {
+  installButton.hidden = installed || standalone.matches || !(mobile.matches || installPrompt);
+}
+mobile.addEventListener("change", updateInstallButton);
+standalone.addEventListener("change", updateInstallButton);
+updateInstallButton();
+
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
-  installButton.hidden = false;
-  installButton.onclick = async () => {
-    installButton.hidden = true;
-    await event.prompt();
-  };
+  installPrompt = event;
+  updateInstallButton();
 });
-window.addEventListener("appinstalled", () => { installButton.hidden = true; });
+installButton.onclick = async () => {
+  if (!installPrompt) return installHelp.showModal();
+  const prompt = installPrompt;
+  installPrompt = null;
+  try {
+    await prompt.prompt();
+  } catch {
+    installHelp.showModal();
+  }
+  updateInstallButton();
+};
+window.addEventListener("appinstalled", () => {
+  installed = true;
+  installHelp.close();
+  updateInstallButton();
+});

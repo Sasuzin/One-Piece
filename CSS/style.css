@@ -369,3 +369,13 @@ button,input,select {touch-action:manipulation}
   nav button[aria-pressed=true] {animation:flag-in .25s ease-out}
   @keyframes flag-in {from {translate:0 7px;opacity:.65}}
 }
+
+#install {background:#ffdb90;color:#251909;border-color:#ffdb90;min-height:44px}
+#install-help b {color:#ffdb90}
+#install-help small {color:#c2cddd}
+@media(max-width:760px), (max-height:520px) {
+  #install {width:100%;border-radius:12px;font-size:15px}
+}
+@media(display-mode:standalone) {
+  #install {display:none}
+}

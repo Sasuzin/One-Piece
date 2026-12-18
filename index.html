@@ -29,9 +29,19 @@
     <button id="open-haki" aria-haspopup="dialog"><span aria-hidden="true">⚡</span> Haki</button>
     <button id="open-crews" aria-haspopup="dialog">🏴‍☠️ Tripulações</button>
     <button id="open-builder" aria-haspopup="dialog">⚓ Monte sua tripulação</button>
-      <button id="install" hidden>↓ Instalar app</button>
     </div>
+    <button id="install" hidden>↓ Instalar app</button>
   </header>
+  <dialog id="install-help" aria-labelledby="install-title">
+    <div class="ranking-heading">
+      <h2 id="install-title">Instalar Tripulações</h2>
+      <form method="dialog"><button aria-label="Fechar instruções">×</button></form>
+    </div>
+    <div>Abra o site diretamente no navegador do celular, fora de aplicativos de mensagens ou redes sociais.</div>
+    <div><b>Android · Chrome</b><br>Toque em ⋮ e procure <strong>Instalar e criar atalho</strong> ou <strong>Adicionar à tela inicial</strong>. Selecione <strong>Instalar</strong> e confirme.</div>
+    <div><b>iPhone ou iPad · Safari</b><br>Toque em <strong>Compartilhar</strong> e escolha <strong>Adicionar à Tela de Início</strong>. Se aparecer a opção de abrir como app da web, ative-a e toque em <strong>Adicionar</strong>.</div>
+    <small>Se o app já estiver instalado, procure por Tripulações na tela inicial.</small>
+  </dialog>
   <dialog id="builder" aria-labelledby="builder-title">
     <div class="ranking-heading">
       <h2 id="builder-title">Monte sua tripulação</h2>

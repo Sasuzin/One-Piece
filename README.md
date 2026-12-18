@@ -85,7 +85,7 @@ O catálogo é uma seleção de personagens e grupos identificados. Para quem pa
 
 Abra a aplicação publicada em **HTTPS**. O endereço local do computador funciona para desenvolvimento e aponta para o próprio aparelho quando digitado no celular.
 
-- **Android** — procure **Instalar app** no menu da galeria quando disponível ou use a opção de instalação do navegador.
+- **Android** — toque em **Instalar app** no topo da galeria e siga as instruções do navegador.
 - **iPhone** — no Safari, abra **Compartilhar**, escolha **Adicionar à Tela de Início** e confirme.
 
 A primeira visita precisa de internet. Depois de instalado o serviço de cache, o catálogo, a ficha inicial e o editor podem abrir offline. O navegador guarda as demais imagens conforme são consultadas. Uma ilustração substitui as imagens ainda indisponíveis. A remoção dos dados do site apaga também favoritos e tripulação personalizada.
