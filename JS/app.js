@@ -38,7 +38,65 @@ swipe(document.querySelector("article"), false, step => {
 });
 
 if (window.isSecureContext && "serviceWorker" in navigator && location.protocol !== "file:") {
-  navigator.serviceWorker.register("./sw.js").catch(error => console.warn("Modo offline indisponível", error));
+  const workers = navigator.serviceWorker;
+  let controlled = Boolean(workers.controller);
+  let pending = false;
+  let refreshing = false;
+
+  function applyUpdate() {
+    if (!pending || refreshing || document.hidden || document.querySelector("dialog[open]")) return;
+    if (document.activeElement?.matches("input, textarea, select, [contenteditable]")) return;
+    refreshing = true;
+    try {
+      sessionStorage.setItem("one-piece.resume", JSON.stringify({
+        group: crew.name, personal: crew.personal, member: crew.members[index].name
+      }));
+    } catch { /* O navegador pode bloquear o armazenamento da sessão. */ }
+    location.reload();
+  }
+  workers.addEventListener("controllerchange", () => {
+    if (!controlled) {
+      controlled = true;
+      return;
+    }
+    pending = true;
+    applyUpdate();
+  });
+  document.addEventListener("close", applyUpdate, true);
+  document.addEventListener("focusout", () => {
+    if (pending) setTimeout(applyUpdate, 0);
+  });
+  document.addEventListener("visibilitychange", applyUpdate);
+  window.addEventListener("DOMContentLoaded", () => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem("one-piece.resume"));
+      if (!saved) return;
+      sessionStorage.removeItem("one-piece.resume");
+      if (saved.personal && custom.names.length) {
+        viewCrew(Math.max(0, custom.names.indexOf(saved.member)));
+      } else {
+        const group = crews.find(item => item.name === saved.group);
+        if (group) chooseCrew(group, Math.max(0, group.members.findIndex(m => m.name === saved.member)));
+      }
+    } catch { /* Usa a ficha inicial se a sessão não estiver disponível. */ }
+  });
+
+  workers.register("./sw.js", {updateViaCache:"none"}).then(registration => {
+    let checking = false;
+    async function checkVersion() {
+      if (document.hidden || !navigator.onLine || checking || registration.installing || pending) return;
+      checking = true;
+      try {
+        await registration.update();
+      } catch { /* A versão instalada continua disponível sem conexão. */ }
+      finally { checking = false; }
+    }
+    document.addEventListener("visibilitychange", checkVersion);
+    window.addEventListener("online", checkVersion);
+    window.addEventListener("pageshow", checkVersion);
+    setInterval(checkVersion, 5 * 60 * 1000);
+    checkVersion();
+  }).catch(error => console.warn("Modo offline indisponível", error));
 }
 const installHelp = document.querySelector("#install-help");
 const standalone = window.matchMedia("(display-mode: standalone)");

@@ -10,7 +10,7 @@ const caches = {
       const items = new Map();
       storage.set(name, {
         async addAll(paths) {
-          for(const path of paths) items.set(url(path),new Response(fs.readFileSync(path)));
+          for(const path of paths) items.set(url(path),new Response(fs.readFileSync(url(path).slice(base.length))));
         },
         async put(key,res){items.set(url(key),res)},
         async match(key){return items.get(url(key))?.clone()}
@@ -18,24 +18,65 @@ const caches = {
     }
     return storage.get(name);
   },
+  async delete(name){return storage.delete(name)},
   async keys(){return [...storage.keys()]}
 };
-const self = {registration:{scope:base},clients:{claim(){}},addEventListener(type,fn){handlers[type]=fn}};
+let activations = 0;
+const self = {skipWaiting(){activations++},registration:{scope:base},clients:{claim(){}},addEventListener(type,fn){handlers[type]=fn}};
 let online=true;
 async function fetch(req) {
   if (!online) throw Error("offline");
   return new Response(fs.readFileSync(req.url.slice(base.length)),{headers:{"Content-Type":"image/png"}});
 }
-vm.runInNewContext(fs.readFileSync("sw.js","utf8"),{caches,self,Response,fetch});
+function version(id) {
+  vm.runInNewContext(fs.readFileSync("sw.js","utf8").replace("LOCAL_BUILD",id.repeat(40)),
+    {caches,self,Response,Request,Headers,URL,fetch});
+}
+version("a");
 const fire = (type,path="") => new Promise(resolve=>handlers[type]({request:new Request(url(path)),waitUntil:resolve,respondWith:resolve}));
 (async()=>{
   await fire("install");
   await fire("activate");
   const img = "Imagens/zoro.png";
   const bytes = await (await fire("fetch",img)).arrayBuffer();
+  version("b");
+  await fire("install");
+  assert.equal(activations,2);
+  assert.equal(storage.size,3);
+  await fire("activate");
+  assert.equal(storage.size,2);
   online=false;
   assert.match(await (await fire("fetch")).text(),/id="crew-up"/);
   assert.deepEqual(await (await fire("fetch",img)).arrayBuffer(),bytes);
   assert.match(await (await fire("fetch","Imagens/nami.png")).text(),/<svg/);
   console.log("Simulação offline OK");
 })().catch(e=>{console.error(e);process.exitCode=1});
+
+// Simula um app aberto com o editor em uso durante a troca de versão.
+const listeners = {};
+const events = {addEventListener(name,fn){(listeners[name] ??= []).push(fn)}};
+const emit = name => listeners[name].forEach(fn => fn());
+const dummy = {...events, matches:false};
+let editing = true, reloads = 0, resume, restored;
+const context = {
+  window:{...events,isSecureContext:true,matchMedia:()=>dummy},
+  document:{...events,querySelector:key=>key==="dialog[open]" ? editing : dummy},
+  navigator:{serviceWorker:{...events,controller:{},register:async()=>({update:async()=>{}})},onLine:true},
+  location:{protocol:"https:",reload(){reloads++}},
+  sessionStorage:{
+    setItem(key,value){resume=value}, getItem(){return resume}, removeItem(){resume=null}
+  },
+  crew:{name:"Donquixote",members:[{name:"Doflamingo"},{name:"Corazón"}]}, index:1,
+  chooseCrew(group,i){restored=[group.name,i]}, setInterval(){},console
+};
+context.crews=[context.crew];
+vm.runInNewContext(fs.readFileSync("JS/app.js","utf8"),context);
+emit("controllerchange");
+assert.equal(reloads,0);
+editing=false;
+emit("close");
+emit("controllerchange");
+assert.equal(reloads,1);
+emit("DOMContentLoaded");
+assert.deepEqual(restored,["Donquixote",1]);
+console.log("Atualização e retomada da ficha OK");

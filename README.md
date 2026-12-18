@@ -90,7 +90,11 @@ Abra a aplicação publicada em **HTTPS**. O endereço local do computador funci
 
 A primeira visita precisa de internet. Depois de instalado o serviço de cache, o catálogo, a ficha inicial e o editor podem abrir offline. O navegador guarda as demais imagens conforme são consultadas. Uma ilustração substitui as imagens ainda indisponíveis. A remoção dos dados do site apaga também favoritos e tripulação personalizada.
 
-Para publicar em uma hospedagem estática, mantenha juntos `index.html`, `manifest.webmanifest`, `sw.js` e as pastas `JS`, `CSS` e `Imagens`. O manifesto e o serviço usam caminhos relativos, inclusive em subpastas. Ao substituir imagens mantendo o mesmo nome de arquivo, incremente as versões de cache em `sw.js`.
+Para publicar em uma hospedagem estática, mantenha juntos `index.html`, `manifest.webmanifest`, `sw.js` e as pastas `JS`, `CSS` e `Imagens`. O manifesto e o serviço usam caminhos relativos, inclusive em subpastas. No GitHub Pages, o fluxo [Publicar Tripulações](.github/workflows/pages.yml) testa cada envio à branch `main` e identifica a versão publicada com o código do commit. O arquivo local continua em modo de desenvolvimento.
+
+### Atualização automática
+
+Com internet, o aplicativo verifica se há uma versão nova ao abrir, ao voltar ao primeiro plano, ao recuperar a conexão e a cada cinco minutos enquanto está visível. Após baixar os arquivos essenciais, ele aguarda o fechamento de menus de diálogo e o fim da edição antes de recarregar a ficha. Favoritos e tripulação ficam no armazenamento local. Se o celular suspender o app, a verificação será retomada quando ele voltar ao primeiro plano.
 
 ## Execução local
 

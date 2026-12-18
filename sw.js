@@ -1,5 +1,7 @@
 const prefix = "one-piece-" + self.registration.scope + "-";
-const shell = prefix + "shell-v2";
+const revision = "LOCAL_BUILD";
+const published = /^[a-f0-9]{40}$/.test(revision);
+const shell = prefix + "shell-" + revision;
 const pictures = prefix + "images-v1";
 const files = [
   "index.html", "manifest.webmanifest", "CSS/style.css", "JS/app.js", "JS/crews.js",
@@ -11,7 +13,13 @@ const files = [
   "Imagens/bandos/e76a33a4b244.webp", "Imagens/bandos/3634c66ed9fb.webp"
 ];
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(shell).then(cache => cache.addAll(files)));
+  event.waitUntil((async () => {
+    const cache = await caches.open(shell);
+    // Evita reutilizar respostas HTTP de uma publicação anterior.
+    const requests = files.map(path => new Request(new URL(path, self.registration.scope), {cache:"reload"}));
+    await cache.addAll(requests);
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
@@ -25,6 +33,10 @@ self.addEventListener("activate", event => {
 async function serve(request, path) {
   const app = await caches.open(shell);
   const key = path === "" ? "index.html" : path;
+  if (published && files.includes(key)) {
+    const ready = await app.match(key);
+    if (ready) return ready;
+  }
   if (files.includes(key) && !key.startsWith("Imagens/")) {
     try {
       const response = await fetch(request);
@@ -39,15 +51,18 @@ async function serve(request, path) {
   }
   const images = await caches.open(pictures);
   const cached = await app.match(request) || await images.match(request);
-  if (cached) return cached;
+  if (cached && (!published || cached.headers.get("X-App-Revision") === revision)) return cached;
   try {
     const response = await fetch(request);
     if (response.ok && response.headers.get("content-type")?.startsWith("image/")) {
-      await images.put(request, response.clone()).catch(() => {});
+      const copy = response.clone();
+      const headers = new Headers(copy.headers);
+      headers.set("X-App-Revision", revision);
+      await images.put(request, new Response(copy.body, {headers})).catch(() => {});
     }
     return response;
   } catch {
-    return await app.match("Imagens/unknown.svg") || Response.error();
+    return cached || await app.match("Imagens/unknown.svg") || Response.error();
   }
 }
 self.addEventListener("fetch", event => {
