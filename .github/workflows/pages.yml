@@ -18,13 +18,17 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Testar e preparar o aplicativo
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
           node verify.cjs
           node verify-pwa.cjs
           mkdir dist
           cp -R CSS Imagens JS index.html manifest.webmanifest sw.js dist/
-          sed -i "s/LOCAL_BUILD/$GITHUB_SHA/g" dist/sw.js
+          node release.cjs
+          sed -i "s/LOCAL_BUILD/$GITHUB_SHA-$GITHUB_RUN_NUMBER/g" dist/sw.js
           grep -q "$GITHUB_SHA" dist/sw.js
       - uses: actions/upload-pages-artifact@v4
         with:

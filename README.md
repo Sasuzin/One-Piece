@@ -96,6 +96,12 @@ Para publicar em uma hospedagem estática, mantenha juntos `index.html`, `manife
 
 Com internet, o aplicativo verifica se há uma versão nova ao abrir, ao voltar ao primeiro plano, ao recuperar a conexão e a cada cinco minutos enquanto está visível. Após baixar os arquivos essenciais, ele aguarda o fechamento de menus de diálogo e o fim da edição antes de recarregar a ficha. Favoritos e tripulação ficam no armazenamento local. Se o celular suspender o app, a verificação será retomada quando ele voltar ao primeiro plano.
 
+### Versão e novidades
+
+O botão **Versão · Novidades** no rodapé abre as notas da versão instalada, inclusive offline. O aviso aparece automaticamente na primeira abertura de cada versão por navegador. Limpar os dados do site também apaga esse registro.
+
+Durante a publicação, `release.cjs` monta a versão `1.0.N` com o número da execução do GitHub Actions. Para descrever as mudanças aos usuários, inclua uma linha `Novidade: texto` por item no corpo do commit. Sem essas linhas, o título do commit é usado. Para testar os avisos, execute `node verify-pwa.cjs`.
+
 ## Execução local
 
 Com Git e Python 3 instalados, execute os comandos abaixo.

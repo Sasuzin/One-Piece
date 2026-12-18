@@ -1,11 +1,11 @@
 const prefix = "one-piece-" + self.registration.scope + "-";
 const revision = "LOCAL_BUILD";
-const published = /^[a-f0-9]{40}$/.test(revision);
+const published = /^[a-f0-9]{40}(-[0-9]+)?$/.test(revision);
 const shell = prefix + "shell-" + revision;
 const pictures = prefix + "images-v1";
 const files = [
   "index.html", "manifest.webmanifest", "CSS/style.css", "JS/app.js", "JS/crews.js",
-  "JS/fruits.js", "JS/index.js", "JS/builder.js", "Imagens/app-180.png",
+  "JS/updates.js", "JS/fruits.js", "JS/index.js", "JS/builder.js", "Imagens/app-180.png",
   "Imagens/app-192.png", "Imagens/app-512.png", "Imagens/unknown.svg",
   "Imagens/fundoCard.jpeg", "Imagens/FundoOficial.jpeg", "Imagens/luffy.png",
   "Imagens/frutas/Gomu_Gomu_no_Mi.png", "Imagens/wiki/Straw_Hat_Pirates_Jolly_Roger.webp",

@@ -80,3 +80,30 @@ assert.equal(reloads,1);
 emit("DOMContentLoaded");
 assert.deepEqual(restored,["Donquixote",1]);
 console.log("Atualização e retomada da ficha OK");
+
+const seen = new Map();
+let announcements = 0;
+function loadRelease(version) {
+  const button = {};
+  const nodes = {
+    "#version": button, "#release-number": {}, "#release-notes": {append(){}},
+    "#updates": {showModal(){announcements++}}
+  };
+  const source = fs.readFileSync("JS/updates.js","utf8").replace('"local"', JSON.stringify(version));
+  vm.runInNewContext(source,{
+    document:{querySelector:key=>nodes[key], createElement:()=>({}),addEventListener(){},removeEventListener(){}},
+    window:{addEventListener(event,fn){fn()}},
+    localStorage:{getItem:key=>seen.get(key),setItem:(key,value)=>seen.set(key,value)}
+  });
+  assert.ok(button.textContent.includes(version));
+  return button;
+}
+loadRelease("1.0.2");
+assert.equal(announcements,1);
+const footerButton = loadRelease("1.0.2");
+assert.equal(announcements,1);
+footerButton.onclick();
+assert.equal(announcements,2);
+loadRelease("1.0.3");
+assert.equal(announcements,3);
+console.log("Avisos de versão OK");

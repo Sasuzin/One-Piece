@@ -379,3 +379,14 @@ button,input,select {touch-action:manipulation}
 @media(display-mode:standalone) {
   #install {display:none}
 }
+
+footer {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 12px}
+#version {min-height:44px;padding:6px 14px;border-color:#ffdb9066;color:#ffdb90;font:600 14px system-ui}
+#updates {width:min(440px,94vw)}
+#updates form {display:grid;gap:16px;overflow:auto;padding:4px}
+.release-banner {display:flex;align-items:center;gap:12px;padding:12px;background:linear-gradient(110deg,#263b54,#152235);border-radius:14px;font:700 12px Georgia;letter-spacing:3px}
+.release-banner img {border-radius:50%}
+.release-banner strong {display:block;font:700 22px system-ui;letter-spacing:0;color:#ffdb90}
+#release-notes {padding-left:22px;display:grid;gap:10px;line-height:1.5;overflow-wrap:anywhere}
+#release-notes li::marker {color:#ffdb90}
+.release-ok {min-height:46px;background:#ffdb90;color:#1c1822;font:700 16px system-ui}

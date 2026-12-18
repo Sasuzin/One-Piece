@@ -9,6 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="Imagens/app-180.png">
   <script defer src="JS/app.js"></script>
+  <script defer src="JS/updates.js"></script>
   <title>One Piece | Tripulações</title>
   <link rel="icon" href="Imagens/icon.png">
   <link rel="stylesheet" href="CSS/style.css">
@@ -187,6 +188,22 @@
   </main>
   </div>
 
-  <footer>Desenvolvido por: <a href="https://www.linkedin.com/in/luis-galv%C3%A3o/" target="_blank" rel="noopener noreferrer">Luis Galvão <span aria-hidden="true">↗</span></a></footer>
+  <footer><span>Desenvolvido por: <a href="https://www.linkedin.com/in/luis-galv%C3%A3o/" target="_blank" rel="noopener noreferrer">Luis Galvão <span aria-hidden="true">↗</span></a></span>
+    <button id="version" aria-haspopup="dialog" aria-controls="updates" title="Ver novidades da versão">Novidades</button>
+  </footer>
+  <dialog id="updates" aria-labelledby="updates-title">
+    <form method="dialog">
+      <div class="ranking-heading">
+        <h2 id="updates-title">Novidades da versão</h2>
+        <button aria-label="Fechar novidades">×</button>
+      </div>
+      <div class="release-banner">
+        <img src="Imagens/app-192.png" alt="" width="54" height="54">
+        <div>ONE PIECE <strong id="release-number"></strong></div>
+      </div>
+      <ul id="release-notes"></ul>
+      <button class="release-ok" autofocus>Entendi</button>
+    </form>
+  </dialog>
 </body>
 </html>
